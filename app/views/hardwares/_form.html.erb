@@ -1,0 +1,74 @@
+<%= form_with model: hardware, class: "space-y-5" do |f| %>
+  <% if hardware.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded p-3 text-sm text-red-700">
+      <ul class="list-disc list-inside space-y-1">
+        <% hardware.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm space-y-4">
+    <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Hardware Details</h2>
+
+    <div>
+      <label class="block text-xs font-medium text-gray-600 mb-1">Title <span class="text-red-500">*</span></label>
+      <%= f.text_field :title, placeholder: "e.g. Stainless Steel Nails",
+          class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <label class="block text-xs font-medium text-gray-600 mb-1">Description <span class="text-red-500">*</span></label>
+      <%= f.text_area :body, rows: 4, placeholder: "Describe the hardware material you need in detail...",
+          class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Quantity <span class="text-red-500">*</span></label>
+        <%= f.number_field :quantity, min: 1, placeholder: "100",
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Unit <span class="text-red-500">*</span></label>
+        <%= f.text_field :quantity_unit, placeholder: "nails, bolts, kg, m...",
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm space-y-4">
+    <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Your Contact & Delivery Address</h2>
+
+    <%= f.fields_for :contact_detail do |cf| %>
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Name <span class="text-red-500">*</span></label>
+        <%= cf.text_field :name, placeholder: "Your name",
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Phone <span class="text-red-500">*</span></label>
+        <%= cf.phone_field :phone, placeholder: "+44 7700 900000",
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Delivery Address <span class="text-red-500">*</span></label>
+        <%= cf.text_area :address, rows: 2, placeholder: "Full delivery address",
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Email</label>
+        <%= cf.email_field :email, placeholder: "optional@email.com",
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.submit hardware.persisted? ? "Update Listing" : "Post Hardware",
+        class: "bg-blue-600 text-white font-medium py-2 px-6 rounded hover:bg-blue-700 cursor-pointer text-sm" %>
+    <%= link_to "Cancel", hardware.persisted? ? hardware_path(hardware) : hardwares_path,
+        class: "text-sm text-gray-500 hover:text-gray-700" %>
+  </div>
+<% end %>

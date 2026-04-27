@@ -1,0 +1,31 @@
+<%# Remove the "no bids" placeholder if present %>
+<%= turbo_stream.remove "no_bids_msg" %>
+
+<%# Prepend the new bid to the bids list %>
+<%= turbo_stream.prepend "bids_list" do %>
+  <%= render "hardwares/bid_item", bid: @bid %>
+<% end %>
+
+<%# Update the bids count %>
+<%= turbo_stream.replace "bids_count" do %>
+  <%= @hardware.bids.count %>
+<% end %>
+
+<%# Update the lowest bid display %>
+<%= turbo_stream.replace "lowest_bid_display" do %>
+  <div id="lowest_bid_display" class="text-right">
+    <% if @hardware.lowest_bid %>
+      <div class="text-xs text-gray-500 uppercase tracking-wide">Lowest Bid</div>
+      <div class="text-2xl font-bold text-green-600">£<%= number_with_precision(@hardware.lowest_bid, precision: 2) %></div>
+    <% else %>
+      <span class="text-sm text-gray-400 italic">No bids yet — be first!</span>
+    <% end %>
+  </div>
+<% end %>
+
+<%# Reset the bid form with a fresh bid %>
+<%= turbo_stream.replace "bid_form" do %>
+  <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm sticky top-6">
+    <%= render "hardwares/bid_form", hardware: @hardware, bid: Bid.new.tap { |b| b.build_contact_detail } %>
+  </div>
+<% end %>

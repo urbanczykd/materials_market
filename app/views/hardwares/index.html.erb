@@ -1,0 +1,62 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-gray-900">Hardware Listings</h1>
+</div>
+
+<% if @hardwares.empty? %>
+  <div class="text-center py-16 text-gray-500">
+    <p class="text-lg">No hardware listed yet.</p>
+    <%= link_to "Be the first to post", new_hardware_path, class: "text-blue-600 hover:underline" %>
+  </div>
+<% else %>
+  <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr class="text-xs text-gray-500 uppercase tracking-wide">
+          <th class="px-5 py-3 text-left font-semibold w-1/3">Title</th>
+          <th class="px-5 py-3 text-left font-semibold hidden sm:table-cell">Quantity</th>
+          <th class="px-5 py-3 text-left font-semibold hidden lg:table-cell">Location</th>
+          <th class="px-5 py-3 text-center font-semibold">Bids</th>
+          <th class="px-5 py-3 text-right font-semibold">Lowest Bid</th>
+          <th class="px-5 py-3 text-right font-semibold">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <% @hardwares.each do |hardware| %>
+          <tr class="hover:bg-gray-50 transition-colors">
+            <td class="px-5 py-4">
+              <%= link_to hardware.title, hardware_path(hardware), class: "font-medium text-blue-700 hover:underline" %>
+              <p class="text-xs text-gray-400 mt-0.5 truncate max-w-xs"><%= truncate(hardware.body, length: 60) %></p>
+            </td>
+            <td class="px-5 py-4 text-gray-700 whitespace-nowrap hidden sm:table-cell">
+              <%= hardware.quantity %> <%= hardware.quantity_unit %>
+            </td>
+            <td class="px-5 py-4 text-gray-500 whitespace-nowrap hidden lg:table-cell">
+              <%= hardware.contact_detail&.address %>
+            </td>
+            <td class="px-5 py-4 text-center">
+              <span class="inline-block bg-gray-100 text-gray-700 text-xs font-semibold px-2 py-1 rounded-full">
+                <%= hardware.bids.size %>
+              </span>
+            </td>
+            <td class="px-5 py-4 text-right whitespace-nowrap">
+              <% if hardware.lowest_bid %>
+                <span class="text-green-600 font-bold">£<%= number_with_precision(hardware.lowest_bid, precision: 2) %></span>
+              <% else %>
+                <span class="text-gray-400 italic text-xs">—</span>
+              <% end %>
+            </td>
+            <td class="px-5 py-4 text-right whitespace-nowrap">
+              <div class="flex items-center justify-end gap-3">
+                <%= link_to "View", hardware_path(hardware), class: "text-blue-600 hover:underline font-medium" %>
+                <%= link_to "Edit", edit_hardware_path(hardware), class: "text-gray-500 hover:text-gray-700" %>
+                <%= button_to "Delete", hardware_path(hardware), method: :delete,
+                    class: "text-red-500 hover:text-red-700 bg-transparent border-0 cursor-pointer p-0",
+                    data: { turbo_confirm: "Delete this listing?" } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

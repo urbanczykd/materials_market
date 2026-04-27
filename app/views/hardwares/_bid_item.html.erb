@@ -1,0 +1,6 @@
+<tr id="<%= dom_id(bid) %>" class="border-b border-gray-100 last:border-0">
+  <td class="py-3 pr-4 text-sm font-medium text-gray-800"><%= bid.contact_detail&.name || "Anonymous" %></td>
+  <td class="py-3 pr-4 text-sm text-gray-500"><%= bid.contact_detail&.address %></td>
+  <td class="py-3 pr-4 text-xs text-gray-400 whitespace-nowrap"><%= time_ago_in_words(bid.created_at) %> ago</td>
+  <td class="py-3 text-right text-base font-bold text-green-600 whitespace-nowrap">£<%= number_with_precision(bid.price, precision: 2) %></td>
+</tr>
